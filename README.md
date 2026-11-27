@@ -6,17 +6,17 @@ Este proyecto es la realización para la prueba técnica la cual consta de la cr
 
 **se requiere instalar:**
 
-*Bootstrap
+* Bootstrap
 
 ```bash
 npm install bootstrap
 ```
-*SweelAlert2
+* SweelAlert2
 
 ```bash
 npm install sweetalert2
 ```
-*Sino hacerlo en forma general
+* Sino hacerlo en forma general
 
 ```bash
 npm install
@@ -27,5 +27,9 @@ npm install
 
 Se puede visualizar un formulario el cual al iniciar no tiene datos cargados, aún así a medida que se van implementando se conectan con la api del back y se logra traer información en la tabla sobre los pacientes
 
-![Formulario de pacientes](public\Vista1.png)
+![Formulario de pacientes](public/Vista1.png)
+
+## Información del paciente en prueba
+
+## Errores generados
 
