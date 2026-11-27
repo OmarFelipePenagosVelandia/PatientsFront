@@ -7,3 +7,5 @@ export interface Patient{
     birthDate: string;
     email: string | null; 
 }
+
+export type createPatient = Omit<Patient, 'id'>;

@@ -1,0 +1,96 @@
+<div class="container mt-4">
+    <h1>Registro de pacientes</h1>
+
+    <form [formGroup]="createPatientForm" (ngSubmit)="onSubmit()" novalidate>
+        <div class="form-group mb-3">
+            <label for="firstName">Nombres</label>
+            <input type="text" class="form-control" id="firstName" formControlName="firstName"
+                [class.is-invalid]="isInvalid('firstName')" placeholder="Ingrese los nombres">
+            @if (isInvalid('firstName')) {
+                <small class="form-text text-danger">{{ createPatientForm.controls.firstName.errors?.['server'] ?? 'Los nombres son obligatorios.' }}</small>
+            }
+        </div>
+        <div class="form-group mb-3">
+            <label for="lastName">Apellidos</label>
+            <input type="text" class="form-control" id="lastName" formControlName="lastName"
+                [class.is-invalid]="isInvalid('lastName')" placeholder="Ingrese los apellidos">
+            @if (isInvalid('lastName')) {
+                <small class="form-text text-danger">{{ createPatientForm.controls.lastName.errors?.['server'] ?? 'Los apellidos son obligatorios.' }}</small>
+            }
+        </div>
+        <div class="form-group mb-3">
+            <label for="documentType">Tipo de documento</label>
+            <select class="form-control" id="documentType" formControlName="documentType"
+                [class.is-invalid]="isInvalid('documentType')">
+                <option value="" disabled>Seleccione un documento...</option>
+                @for (type of documentTypes; track type.value) {
+                    <option [value]="type.value">{{ type.label }}</option>
+                }
+            </select>
+            @if (isInvalid('documentType')) {
+                <small class="form-text text-danger">{{ createPatientForm.controls.documentType.errors?.['server'] ?? 'Seleccione un tipo de documento.' }}</small>
+            }
+        </div>
+        <div class="form-group mb-3">
+            <label for="documentNumber">Número de documento</label>
+            <input type="text" class="form-control" id="documentNumber" formControlName="documentNumber"
+                [class.is-invalid]="isInvalid('documentNumber')" placeholder="Ingrese el número de documento">
+            @if (isInvalid('documentNumber')) {
+                @if (createPatientForm.controls.documentNumber.hasError('required')) {
+                    <small class="form-text text-danger">El número de documento es obligatorio.</small>
+                } @else if (createPatientForm.controls.documentNumber.hasError('minlength')) {
+                    <small class="form-text text-danger">Debe tener mínimo 5 caracteres.</small>
+                } @else if (createPatientForm.controls.documentNumber.hasError('server')) {
+                    <small class="form-text text-danger">{{ createPatientForm.controls.documentNumber.errors?.['server'] }}</small>
+                }
+            }
+        </div>
+        <div class="form-group mb-3">
+            <label for="birthDate">Fecha de nacimiento</label>
+            <input type="date" class="form-control" id="birthDate" formControlName="birthDate"
+                [class.is-invalid]="isInvalid('birthDate')">
+            @if (isInvalid('birthDate')) {
+                <small class="form-text text-danger">{{ createPatientForm.controls.birthDate.errors?.['server'] ?? 'La fecha de nacimiento es obligatoria.' }}</small>
+            }
+        </div>
+        <div class="form-group mb-3">
+            <label for="email">Correo electrónico</label>
+            <input type="email" class="form-control" id="email" formControlName="email" aria-describedby="emailHelp"
+                [class.is-invalid]="isInvalid('email')" placeholder="Ingrese el correo">
+            @if (isInvalid('email')) {
+                <small class="form-text text-danger">{{ createPatientForm.controls.email.errors?.['server'] ?? 'El correo no tiene un formato válido.' }}</small>
+            } @else {
+                <small id="emailHelp" class="form-text text-muted">Opcional.</small>
+            }
+        </div>
+        <button type="submit" class="btn btn-primary" [disabled]="saving()">
+            {{ saving() ? 'Guardando...' : 'Registrar paciente' }}
+        </button>
+    </form>
+
+    <h2 class="mt-5">Pacientes registrados ({{ patients().length }})</h2>
+    @if (isLoading()) {
+        <p>Cargando...</p>
+    } @else if (patients().length === 0) {
+        <p class="text-muted">Aún no hay pacientes registrados.</p>
+    } @else {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nombre completo</th>
+                    <th>Tipo de documento</th>
+                    <th>Número de documento</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (p of patients(); track p.id) {
+                    <tr>
+                        <td>{{ p.firstName }} {{ p.lastName }}</td>
+                        <td>{{ documentTypeLabel(p.documentType) }}</td>
+                        <td>{{ p.documentNumber }}</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
