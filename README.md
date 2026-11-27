@@ -31,5 +31,13 @@ Se puede visualizar un formulario el cual al iniciar no tiene datos cargados, a�
 
 ## Información del paciente en prueba
 
+Se puede visualizar correctamente los datos diligenciados en la tabla sobre el paciente
+
+![Tabla de pacientes](public/vista2.png)
+
 ## Errores generados
+
+También se puede tratar con errores los cuales se tendrían que verificar si está encendido el back, o si ya existe el paciente o algo similar
+
+![Errores](public/err.png)
 
