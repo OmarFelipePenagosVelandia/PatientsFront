@@ -41,7 +41,9 @@ export class PatientForm implements OnInit {
 
   ngOnInit(): void {
     //cargar información al iniciar si hay
-    this.loadPatients();
+    if(this.patients().length !== 0) {
+      this.loadPatients();
+    }
   }
 
   //traer información de pacientes y mostrarlos
